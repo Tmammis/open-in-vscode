@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Öppnar i VS Code</title>
+<style>
+  body { margin: 0; height: 100vh; display: grid; place-items: center; background: #0C4A2D; color: #BDFFD1;
+    font: 16px Inter, system-ui, sans-serif; text-align: center; }
+</style>
+</head>
+<body>
+<p id="msg">Öppnar i VS Code…</p>
+<script>
+/* Opens the folder named after the # in a new VS Code window, then closes this tab.
+   The part after # never leaves the browser, so the folder path is not sent to GitHub. */
+(function () {
+  var msg = document.getElementById('msg');
+  var path = '';
+  try { path = decodeURIComponent(location.hash.slice(1)); } catch (e) { path = ''; }
+  if (!/^\/Users\/[^\0]+$/.test(path) || path.indexOf('/../') !== -1) {
+    msg.textContent = 'Länken saknar en projektmapp. Öppna projektet från dashboarden igen.';
+    return;
+  }
+  location.href = 'vscode://file' + encodeURI(path) + '?windowId=_blank';
+  setTimeout(function () {
+    window.close();
+    msg.textContent = 'Klart. Du kan stänga den här fliken.';
+  }, 1500);
+})();
+</script>
+</body>
+</html>
